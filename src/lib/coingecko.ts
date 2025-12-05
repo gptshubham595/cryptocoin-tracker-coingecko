@@ -88,3 +88,13 @@ export const fetchMarketData = async (ids?: string, category?: string) => {
 
     return merged;
 };
+
+export const fetchPing = async (): Promise<boolean> => {
+    try {
+        const res = await fetch(`${COINGECKO_API_BASE}/ping`);
+        return res.ok;
+    } catch (error) {
+        console.error('Error pinging CoinGecko:', error);
+        return false;
+    }
+};
